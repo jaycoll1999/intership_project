@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Table</title>
+</head>
+<body style="margin:0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea, #764ba2); color:#333;">
+
+    <h1 style="text-align:center; color:white; padding:20px 0; margin:0;">📋 All Questions</h1>
+
+    <table style="
+        width:85%;
+        margin:40px auto;
+        border-collapse: collapse;
+        font-size:15px;
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    ">
+        <tr style="background: #4CAF50; color:white;">
+            <th style="padding:14px;">Q No</th>
+            <th style="padding:14px;">Question</th>
+            <th style="padding:14px;">Answer</th>
+            <th style="padding:14px;">Option 1</th>
+            <th style="padding:14px;">Option 2</th>
+            <th style="padding:14px;">Option 3</th>
+            <th style="padding:14px;">Option 4</th>
+            <th style="padding:14px;">Subject</th>
+            <th style="padding:14px;">Action</th>
+        </tr>
+        {% for i in queobj %}
+        <tr style="transition:0.3s; cursor:pointer;" 
+            onmouseover="this.style.backgroundColor='#f1f9f1';" 
+            onmouseout="this.style.backgroundColor='white';">
+            <td style="padding:12px; border-bottom:1px solid #ddd;">{{ i.qno }}</td>
+            <td style="padding:12px; border-bottom:1px solid #ddd;">{{ i.qtext }}</td>
+            <td style="padding:12px; border-bottom:1px solid #ddd; font-weight:bold; color:#2f80ed;">{{ i.answer }}</td>
+            <td style="padding:12px; border-bottom:1px solid #ddd;">{{ i.op1 }}</td>
+            <td style="padding:12px; border-bottom:1px solid #ddd;">{{ i.op2 }}</td>
+            <td style="padding:12px; border-bottom:1px solid #ddd;">{{ i.op3 }}</td>
+            <td style="padding:12px; border-bottom:1px solid #ddd;">{{ i.op4 }}</td>
+            <td style="padding:12px; border-bottom:1px solid #ddd; color:#555;">{{ i.subject }}</td>
+            <td style="padding:12px; border-bottom:1px solid #ddd; text-align:center;">
+
+               <form method="post" action="/examapp/deletequestion1/">
+                     {% csrf_token %}
+                    <input type="hidden" name="qno" value="{{ i.qno }}">
+                 <input type="submit" class="btn btn-delete" value="Delete">
+</form>  
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <!-- Button to go back to operations -->
+    <div style="text-align:center; margin:30px;">
+        <a href="/examapp/showquestion/" 
+           style="text-decoration:none; background:linear-gradient(90deg,#2f80ed,#56ccf2); color:white; padding:12px 24px; border-radius:30px; font-size:16px; font-weight:bold; box-shadow:0 6px 12px rgba(0,0,0,0.2); transition:0.3s;"
+           onmouseover="this.style.opacity='0.85';"
+           onmouseout="this.style.opacity='1';">
+           ➕ Go to Question Operation
+        </a>
+    </div>
+
+</body>
+</html>

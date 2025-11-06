@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Exam Portal</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 50px;
+            border-radius: 12px;
+            box-shadow: 0px 6px 15px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #2a5298;
+            margin-bottom: 30px;
+        }
+        .btn {
+            padding: 15px 30px;
+            margin: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            background: #1e3c72;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn:hover {
+            background: #16305e;
+        }
+        .btn.register {
+            background: #2a5298;
+        }
+        .btn.register:hover {
+            background: #204177;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to Exam Portal</h1>
+        <a href="login.html" class="btn">Login</a>
+        <a href="register.html" class="btn register">Register</a>
+    </div>
+</body>
+</html>

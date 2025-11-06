@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Exam Question</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 8px 15px rgba(0,0,0,0.3);
+            width: 500px;
+            text-align: center;
+        }
+
+        .question-box {
+            margin-bottom: 20px;
+        }
+
+        .question-box input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: none;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .options {
+            text-align: left;
+            margin: 20px 0;
+        }
+
+        .options label {
+            display: block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .options input[type="radio"] {
+            margin-right: 10px;
+        }
+
+        .options label:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .actions input[type="submit"] {
+            padding: 12px 20px;
+            margin: 8px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: transform 0.2s ease;
+        }
+
+        .actions input[value="next"] {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .actions input[value="previous"] {
+            background: #FFC107;
+            color: black;
+        }
+
+        .actions input[value="end exam"] {
+            background: #F44336;
+            color: white;
+        }
+
+        .actions input:hover {
+            transform: scale(1.05);
+        }
+
+        .message {
+            margin-top: 15px;
+            font-size: 20px;
+            color: #FFD700;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <form>
+            <div class="question-box">
+                <input type="text" name="qno" value="{{question.qno}}" readonly>
+                <input type="text" name="qtext" value="{{question.qtext}}" readonly>
+                <input type="hidden" name="answer" value="{{question.answer}}">
+                <input type="hidden" name="subject" value="{{question.subject}}">
+            </div>
+
+            <div class="options">
+                <label><input type="radio" name="op" value="{{question.op1}}"> {{question.op1}}</label>
+                <label><input type="radio" name="op" value="{{question.op2}}"> {{question.op2}}</label>
+                <label><input type="radio" name="op" value="{{question.op3}}"> {{question.op3}}</label>
+                <label><input type="radio" name="op" value="{{question.op4}}"> {{question.op4}}</label>
+            </div>
+
+            <div class="actions">
+                <input type="submit" value="previous" formaction="/examapp/previousquestion">
+                <input type="submit" value="next" formaction="/examapp/nextquestion">
+                <input type="submit" value="end exam" formaction="/examapp/endexam">
+            </div>
+        </form>
+
+        <div class="message">{{message}}</div>
+    </div>
+</body>
+</html>

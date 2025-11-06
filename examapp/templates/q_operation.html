@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Exam Dashboard</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        form {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            width: 450px;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        form h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #00e6e6;
+            font-family: 'Courier New', Courier, monospace;
+            letter-spacing: 1px;
+            font-size: 26px;
+        }
+
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: 0.3s;
+        }
+
+        input[type="text"]::placeholder,
+        textarea::placeholder {
+            color: #bbb;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.25);
+            border-color: #00e6e6;
+            box-shadow: 0 0 10px #00e6e6;
+        }
+
+        textarea {
+            resize: none;
+            border-radius: 12px;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        input[type="submit"] {
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        /* Different button colors */
+        input[value="Add"] { background-color: #28a745; color: #fff; }
+        input[value="Add"]:hover { background-color: #218838; }
+
+        input[value="View"] { background-color: #17a2b8; color: #fff; }
+        input[value="View"]:hover { background-color: #117a8b; }
+
+        input[value="Update"] { background-color: #ffc107; color: #000; }
+        input[value="Update"]:hover { background-color: #e0a800; }
+
+        input[value="Delete"] { background-color: #dc3545; color: #fff; }
+        input[value="Delete"]:hover { background-color: #c82333; }
+
+        input[value="Display Database"] { 
+            grid-column: span 2; 
+            background-color: #6f42c1; 
+            color: #fff; 
+        }
+        input[value="Display Database"]:hover { background-color: #5a32a3; }
+
+        span {
+            text-align: center;
+            display: block;
+            margin-top: 15px;
+            color: #ffcc00;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <form>
+        <marquee scrollamount="15"><h2>Admin Exam Dashboard</h2></marquee>
+        <input type="text" name="qno" placeholder="Question Number" value="{{userdb.qno}}">
+        <textarea name="qtext" placeholder="Enter the Question" rows="3">{{userdb.qtext}}</textarea>
+        <input type="text" name="answer" placeholder="Enter the Correct Answer" value="{{userdb.answer}}">
+        <input type="text" name="op1" placeholder="Enter Option One" value="{{userdb.op1}}">
+        <input type="text" name="op2" placeholder="Enter Option Two" value="{{userdb.op2}}">
+        <input type="text" name="op3" placeholder="Enter Option Three" value="{{userdb.op3}}">
+        <input type="text" name="op4" placeholder="Enter Option Four" value="{{userdb.op4}}">
+        <input type="text" name="subject" placeholder="Enter Subject" value="{{userdb.subject}}">
+        
+        <div class="buttons">
+            <input type="submit" value="Add" formaction="/examapp/addquestion/">
+            <input type="submit" value="View" formaction="/examapp/viewquestion/">
+            <input type="submit" value="Update" formaction="/examapp/updatequestion/">
+            <input type="submit" value="Delete" formaction="/examapp/deletequestion/">
+            <input type="submit" value="Display Database" formaction="/examapp/displayallquestion/">
+        </div>
+        <span>{{ meassage }}</span>
+    </form>
+    
+</body>
+</html>
